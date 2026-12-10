@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Divine Group | Home and Land Packages (mockup)</title>
+<meta name="description" content="De Divine Group homepage mockup. House and land packages, fixed-price, with land, design and finance help in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#121A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -4 81 80'%3E%3Crect x='-8' y='-4' width='81' height='80' rx='14' fill='%23121A2B'/%3E%3Cpath fill='%23A8916B' d='M0 0H9V72H0ZM14.4 0H23.4V72H14.4ZM28.8 0C31.91 0 34.92.4 37.8 1.14V70.86C34.92 71.6 31.91 72 28.8 72ZM43.2 2.99C46.47 4.43 49.51 6.34 52.19 8.64V63.36C49.51 65.66 46.47 67.57 43.2 69.01ZM57.59 14.4C62.11 20.41 64.79 27.9 64.79 36S62.11 51.59 57.59 57.6Z'/%3E%3C/svg%3E">
+<style>
+/* ============ Tokens ============ */
+:root{
+  /* Brand palette — DeDivine Group Logo Book, p.16 */
+  --navy:#121A2B; --gold-brand:#A8916B; --cream:#F4F2EE; --silver:#E3E4E6; --slate:#8B8F99;
+  /* Working tokens derived from the palette (darker/lighter steps for contrast) */
+  --ink:var(--navy); --ink-2:#1d2639; --ink-3:#2b3550;
+  --snow:var(--cream); --paper:#ffffff; --mist:var(--silver); --line:#d5d6d9;
+  --gold:var(--gold-brand); --gold-2:#c9b896; --gold-ink:#6e5b3b;
+  --text:#1c2230; --muted:#5d626d; --ok:#3f6b4f;
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 1px 2px rgba(18,26,43,.06),0 8px 24px rgba(18,26,43,.08);
+  --shadow-lg:0 20px 50px rgba(18,26,43,.18);
+  --wrap:1200px;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--snow);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-100px;z-index:200;background:var(--gold);color:var(--ink);padding:.7rem 1rem;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* Type */
+h1,h2,h3{line-height:1.12;margin:0 0 .6em;color:var(--ink)}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+h3{font-size:1.15rem;font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:.9rem}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.on-dark .eyebrow{color:var(--gold-2)}
+.tone{color:var(--gold)}                       /* two-tone headline (NEX pattern) */
+.lead{font-size:1.125rem;color:var(--muted);max-width:60ch}
+.section{padding:clamp(4rem,8vw,7rem) 0}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.section-head p{margin:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.35rem;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink-3)}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
+.link-arrow{font-weight:600;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.link-arrow::after{content:"→";transition:transform .2s var(--ease)}
+.link-arrow:hover::after{transform:translateX(4px)}
+
+/* Media with graceful fallback (images are hotlinked placeholders) */
+.media{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--ink-3),var(--ink) 60%,#4a4f5c)}
+.media img{width:100%;height:100%;object-fit:cover}
+.media.img-failed img{display:none}
+.media.img-failed::after{content:"Image placeholder";position:absolute;inset:auto 0 0 0;padding:.6rem .8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+/* ============ Header ============ */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(244,242,238,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:padding .25s var(--ease),border-color .25s,box-shadow .25s}
+.site-header.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(18,26,43,.06)}
+.nav{display:flex;align-items:center;gap:1.5rem;height:78px;transition:height .25s var(--ease)}
+.scrolled .nav{height:64px}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink);margin-right:auto}
+/* Logo: striped "D" monogram + spaced wordmark (Logo Book p.18), recoloured to the p.16 palette */
+.logo-mark{width:auto;height:26px;flex:none;color:var(--gold)}
+.logo-word{font-size:.92rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.nav-links{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:.5rem .8rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.94rem;color:var(--ink-2)}
+.nav-links a:hover{background:var(--mist)}
+.nav-cta{display:flex;align-items:center;gap:.75rem}
+.phone{font-weight:600;text-decoration:none;font-size:.92rem;color:var(--ink-2)}
+.menu-btn{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.drawer{position:fixed;inset:64px 0 0 0;background:var(--snow);z-index:99;padding:1.5rem;transform:translateX(100%);transition:transform .3s var(--ease);overflow:auto}
+.drawer.open{transform:none}
+.drawer ul{list-style:none;padding:0;margin:0 0 1.5rem}
+.drawer a{display:block;padding:1rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.15rem;font-weight:500}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;color:#fff;isolation:isolate;overflow:hidden}
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.hero-slide.active{opacity:1}
+.hero-slide .media{position:absolute;inset:0}
+.hero-slide img{transform:scale(1.06);transition:transform 7s linear}
+.hero-slide.active img{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,26,43,.35) 0%,rgba(18,26,43,.15) 35%,rgba(18,26,43,.85) 100%),linear-gradient(90deg,rgba(18,26,43,.7),transparent 65%)}
+.hero-peak{position:absolute;right:-4%;top:12%;width:min(44vw,560px);opacity:.12;z-index:-1;pointer-events:none}
+.hero-inner{padding:8rem 0 2.5rem;display:grid;gap:2rem}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.2vw,5rem);max-width:14ch;margin-bottom:.3em}
+.hero-copy p{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:46ch;color:rgba(255,255,255,.88);margin:0 0 1.5rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.9rem;color:rgba(255,255,255,.85)}
+.hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
+.hero-meta svg{width:16px;height:16px;color:var(--gold-2)}
+
+/* Package search (hero task — gap no group site fills) */
+.search{background:var(--paper);color:var(--text);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:1rem;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:.75rem;align-items:end}
+.search-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.25rem .25rem .25rem}
+.search-title strong{font-size:1rem;color:var(--ink)}
+.search-title a{font-size:.85rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.field select,.field input,.field textarea{width:100%;padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235d626d' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
+.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--ink-3);outline:none;box-shadow:0 0 0 3px rgba(168,145,107,.35)}
+.search .btn{height:50px;padding-inline:1.6rem}
+
+/* Hero slide tabs (NEX numbered-card pattern) */
+.hero-tabs{display:flex;gap:.5rem;align-items:stretch}
+.hero-tab{flex:1;min-width:0;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:var(--radius-sm);padding:.7rem .9rem;cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.hero-tab small{display:block;font-size:.7rem;letter-spacing:.14em;color:var(--gold-2);font-weight:700}
+.hero-tab span{display:block;font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold)}
+.hero-tab[aria-selected="true"]{background:rgba(255,255,255,.16)}
+.hero-tab[aria-selected="true"]::after{animation:progress var(--slide-ms,6500ms) linear forwards}
+.hero.paused .hero-tab::after{animation-play-state:paused}
+@keyframes progress{to{width:100%}}
+.hero-pause{flex:none;width:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:var(--radius-sm);cursor:pointer;display:grid;place-items:center}
+.hero-pause svg{width:16px;height:16px}
+
+/* ============ Stats ============ */
+.stats{background:var(--ink);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:2rem 1.5rem;border-left:1px solid rgba(255,255,255,.1)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-family:var(--display);font-size:clamp(2rem,3.6vw,2.8rem);font-weight:600;color:var(--gold-2);line-height:1}
+.stat span{display:block;margin-top:.5rem;font-size:.9rem;color:rgba(255,255,255,.75)}
+.mock-note{font-size:.72rem;color:rgba(255,255,255,.45);padding:0 1.5rem 1rem}
+
+/* ============ Buyer stages ============ */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stage{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;display:flex;align-items:end;color:#fff;text-align:left;border:0;padding:0;cursor:pointer;background:var(--ink);box-shadow:var(--shadow)}
+.stage .media{position:absolute;inset:0}
+.stage img{transition:transform .6s var(--ease)}
+.stage:hover img,.stage:focus-visible img{transform:scale(1.05)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 30%,rgba(18,26,43,.9))}
+.stage-body{position:relative;z-index:2;padding:1.4rem}
+.stage-body h3{color:#fff;font-size:1.3rem;margin-bottom:.25rem}
+.stage-body p{margin:0 0 .8rem;font-size:.92rem;color:rgba(255,255,255,.82)}
+.stage-body .pill{display:inline-block;font-size:.78rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;background:var(--gold);color:var(--ink)}
+.stage[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ============ Packages ============ */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-size:.88rem;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .x{font-size:1rem;line-height:1}
+.result-count{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.grid-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.pkg{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s}
+.pkg:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.pkg .media{aspect-ratio:16/10}
+.pkg-tags{position:absolute;left:.75rem;top:.75rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink)}
+.tag.gold{background:var(--gold);color:var(--ink)}
+.save{position:absolute;right:.75rem;top:.75rem;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:grid;place-items:center;cursor:pointer}
+.save svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2}
+.save[aria-pressed="true"] svg{fill:#a8916b;stroke:#a8916b}
+.pkg-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.pkg-loc{font-size:.8rem;color:var(--muted);font-weight:500}
+.pkg-body h3{margin:0;font-size:1.12rem}
+.specs{display:flex;gap:1rem;font-size:.86rem;color:var(--ink-2);padding:.6rem 0;border-block:1px solid var(--mist)}
+.specs span{display:inline-flex;gap:.3rem;align-items:center}
+.specs svg{width:16px;height:16px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;font-size:.8rem;color:var(--muted)}
+.facts b{color:var(--ink-2);font-weight:600}
+.pkg-foot{display:flex;align-items:end;justify-content:space-between;gap:.75rem;margin-top:auto;padding-top:.4rem}
+.price small{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price b{font-family:var(--display);font-size:1.45rem;color:var(--ink)}
+.compare-toggle{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted);cursor:pointer}
+.compare-toggle input{accent-color:var(--ink);width:16px;height:16px}
+.empty{grid-column:1/-1;background:var(--paper);border-radius:var(--radius);padding:3rem;text-align:center;color:var(--muted)}
+.compare-tray{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,150%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:.5rem .5rem .5rem 1.25rem;display:flex;gap:1rem;align-items:center;box-shadow:var(--shadow-lg);transition:transform .3s var(--ease)}
+.compare-tray.show{transform:translate(-50%,0)}
+dialog{border:0;border-radius:var(--radius);padding:0;max-width:min(920px,94vw);width:100%;box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(18,26,43,.55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.dlg-head h2{font-size:1.4rem;margin:0}
+.dlg-close{background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1}
+.table-wrap{overflow:auto;padding:0 1.4rem 1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:1rem}
+th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--mist);vertical-align:top}
+th{color:var(--muted);font-weight:600;width:140px}
+
+/* ============ Group showcase tabs (NEX pattern) ============ */
+.showcase{background:var(--paper)}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:2rem;overflow-x:auto}
+.tab{background:none;border:0;padding:.9rem 1.1rem;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold)}
+.panel{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.panel[hidden]{display:none}
+.panel-count{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.panel h3{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-bottom:.4rem}
+.panel .cat{display:inline-block;font-size:.8rem;font-weight:600;color:var(--gold-ink);background:#ece4d6;padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
+.panel p{color:var(--muted)}
+.panel .media{aspect-ratio:4/3;border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-nav{display:flex;gap:.5rem;margin-top:1.5rem}
+.round{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.round:hover{border-color:var(--ink)}
+.round svg{width:18px;height:18px}
+.status{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:var(--ok)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.soon{color:var(--gold-ink)}
+
+/* ============ Team / one-stop ============ */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.team-card{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.team-card .media{aspect-ratio:4/3}
+.team-card div.body{padding:1.2rem}
+.team-card p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* ============ Steps ============ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;counter-reset:step}
+.step{position:relative;padding:1.6rem 1.4rem;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line)}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--display);font-size:2.4rem;color:var(--gold);line-height:1;display:block;margin-bottom:.8rem}
+.step p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* ============ Values / mission (compact) ============ */
+.values{position:relative;color:#fff;isolation:isolate;overflow:hidden}
+.values .media{position:absolute;inset:0;z-index:-2}
+.values::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,26,43,.96),rgba(18,26,43,.88) 55%,rgba(18,26,43,.75))}
+.values h2{color:#fff}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
+.mv h3{color:var(--gold-2);font-family:var(--display);font-size:1.6rem;font-weight:600;margin-bottom:.3rem}
+.mv p{color:rgba(255,255,255,.82);margin:0;max-width:48ch}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.value{padding:1.4rem;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);background:rgba(255,255,255,.04)}
+.value svg{width:28px;height:28px;color:var(--gold-2);margin-bottom:.8rem}
+.value h3{color:#fff;margin-bottom:.3rem}
+.value p{margin:0;font-size:.9rem;color:rgba(255,255,255,.72)}
+
+/* ============ Reviews ============ */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.review{background:var(--paper);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1rem}
+.stars{color:var(--gold);letter-spacing:.15em}
+.review blockquote{margin:0;font-size:1.02rem;color:var(--ink-2)}
+.review footer{margin-top:auto;font-size:.86rem;color:var(--muted)}
+.review footer b{color:var(--ink);display:block}
+.rating-summary{display:flex;align-items:center;gap:1rem;background:var(--paper);border-radius:999px;padding:.6rem 1.2rem;box-shadow:var(--shadow);font-size:.9rem}
+.rating-summary b{font-family:var(--display);font-size:1.5rem;color:var(--ink)}
+
+/* ============ Landowners band ============ */
+.land{display:grid;grid-template-columns:1fr 1fr;border-radius:calc(var(--radius) + 6px);overflow:hidden;background:var(--ink);color:#fff;box-shadow:var(--shadow-lg)}
+.land .media{min-height:360px}
+.land-body{padding:clamp(2rem,5vw,3.5rem);display:flex;flex-direction:column;justify-content:center}
+.land-body h2{color:#fff}
+.land-body p{color:rgba(255,255,255,.8)}
+.land-body ul{padding:0;list-style:none;margin:0 0 1.75rem;display:grid;gap:.5rem}
+.land-body li{display:flex;gap:.6rem;align-items:start;color:rgba(255,255,255,.88)}
+.land-body li::before{content:"✓";color:var(--gold-2);font-weight:700}
+
+/* ============ Consult form ============ */
+.consult{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.consult-aside ul{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:1rem}
+.consult-aside li{display:flex;gap:.9rem;align-items:start}
+.consult-aside li svg{flex:none;width:22px;height:22px;color:var(--gold-ink);margin-top:2px}
+.consult-aside li b{display:block;color:var(--ink)}
+.form{background:var(--paper);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .full{grid-column:1/-1}
+.seg{display:flex;gap:.5rem;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:.65rem 1rem;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;font-size:.9rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text)}
+.seg input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.error{color:#b42318;font-size:.8rem;min-height:1em}
+.field.invalid input,.field.invalid select{border-color:#b42318}
+.consent{font-size:.78rem;color:var(--muted);margin:0}
+.success{grid-column:1/-1;background:#e9f6ef;color:var(--ok);border-radius:var(--radius-sm);padding:1rem 1.2rem;font-weight:500}
+
+/* ============ Footer ============ */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.78);padding:4rem 0 6rem;font-size:.92rem}
+.endorse{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.endorse p{margin:0;font-size:1.05rem;color:#fff;max-width:56ch}
+.endorse p b{color:var(--gold-2);font-weight:600}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.site-footer a{text-decoration:none;color:rgba(255,255,255,.78)}
+.site-footer a:hover{color:#fff}
+.site-footer .logo{color:var(--cream);margin-bottom:1rem}
+.acknowledge{margin-top:2.5rem;padding:1.2rem 1.4rem;border-radius:var(--radius-sm);background:rgba(255,255,255,.05);font-size:.86rem}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:2rem;font-size:.8rem;color:rgba(255,255,255,.55)}
+.legal nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+
+/* Mobile sticky CTA bar (Home Collective pattern) */
+.mobile-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:95;background:var(--paper);border-top:1px solid var(--line);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.5rem}
+.mobile-cta .btn{flex:1}
+
+/* Mockup naming switch */
+.mock-switch{position:fixed;left:1rem;bottom:1rem;z-index:96;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:.7rem .8rem;font-size:.78rem;max-width:250px}
+.mock-switch p{margin:0 0 .45rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.mock-switch .seg label{padding:.4rem .7rem;font-size:.8rem}
+.mock-switch button.min{background:none;border:0;cursor:pointer;color:var(--muted);font-size:1rem}
+.mock-switch.collapsed .seg{display:none}
+.mock-switch.collapsed p{margin:0}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ Responsive ============ */
+@media (max-width:1080px){
+  .nav-links,.phone{display:none}
+  .menu-btn{display:block}
+  .grid-packages,.reviews{grid-template-columns:repeat(2,1fr)}
+  .stages,.team,.steps,.value-grid{grid-template-columns:repeat(2,1fr)}
+  .search{grid-template-columns:1fr 1fr}
+  .search .btn{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat{border-top:1px solid rgba(255,255,255,.1)}
+  .grid-packages,.reviews,.panel,.land,.consult,.mv,.foot-grid{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .stage{min-height:240px}
+  .team,.steps,.value-grid{grid-template-columns:1fr}
+  .search{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .hero-tab span{display:none}
+  .nav-cta .btn{display:none}
+  .mobile-cta{display:flex}
+  .mock-switch{bottom:5rem}
+  .result-count{width:100%;margin-left:0}
+  .compare-tray{bottom:5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V6h4v3"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V5a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3zM7 13h.01M17 13h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+  <!-- DeDivine monogram, traced from Logo Book p.18 -->
+  <symbol id="i-mono" viewBox="0 0 64.8 72"><path fill="currentColor" d="M0 0H9V72H0ZM14.4 0H23.4V72H14.4ZM28.8 0C31.91 0 34.92.4 37.8 1.14V70.86C34.92 71.6 31.91 72 28.8 72ZM43.2 2.99C46.47 4.43 49.51 6.34 52.19 8.64V63.36C49.51 65.66 46.47 67.57 43.2 69.01ZM57.59 14.4C62.11 20.41 64.79 27.9 64.79 36S62.11 51.59 57.59 57.6Z"/></symbol>
+</svg>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="De Divine Group home">
+      <svg class="logo-mark" viewBox="0 0 64.8 72" aria-hidden="true"><use href="#i-mono"/></svg>
+      <span class="logo-word">DeDivine Group</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#packages">House &amp; Land</a></li>
+        <li><a href="#stages">Find your fit</a></li>
+        <li><a href="#group">Our group</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#land">Landowners</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="phone" href="tel:+61712345678">+61 7 1234 5678</a>
+      <a class="btn btn-ink btn-sm" href="#consult">Book a consult</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <ul>
+    <li><a href="#packages">House &amp; Land packages</a></li>
+    <li><a href="#stages">Find your fit</a></li>
+    <li><a href="#group">Our group</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#land">Landowners</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="tel:+61712345678">Call +61 7 1234 5678</a></li>
+  </ul>
+  <a class="btn btn-gold" href="#consult" style="width:100%">Book a free consult</a>
+</div>
+
+<main id="main">
+
+<!-- ============ Hero: customer-first, package search front and centre ============ -->
+<section class="hero" aria-label="Introduction" style="--slide-ms:6500ms">
+  <div class="hero-slides">
+    <div class="hero-slide active" data-slide="0">
+      <div class="media"><img src="https://scottparkgroup.com.au/wp-content/uploads/2024/11/The-Leeuwin-Display-2200x1100px-Display-Home-Banner-Image-Large.jpeg" alt="Display home exterior with wide driveway"></div>
+    </div>
+    <div class="hero-slide" data-slide="1">
+      <div class="media"><img src="https://nexbg.com.au/storage/app/media/Businesses/Residential/McDonaldJonesHomes/McDonaldJones-2-1920x1080.jpg" alt="Modern double-storey home facade at dusk" loading="lazy"></div>
+    </div>
+    <div class="hero-slide" data-slide="2">
+      <div class="media"><img src="https://cdn.bellway.co.uk/cdn-cgi/image/fit=cover,quality=70,format=auto,width=1800/plc/media/home/Bellway-Manchester-HazelFold-External.webp" alt="Street of new homes in a growing estate" loading="lazy"></div>
+    </div>
+  </div>
+  <svg class="hero-peak" viewBox="0 0 64.8 72" aria-hidden="true"><use href="#i-mono" style="color:var(--cream)"/></svg>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">House &amp; Land Packages</span>
+      <h1 id="hero-title">Your land. Your home. <span class="tone">One fixed price.</span></h1>
+      <p><span data-brand>De Everest Homes</span> pairs titled land in growing suburbs with designs built for how you live, with land, finance and design specialists in one place.</p>
+      <div class="hero-meta">
+        <span><svg><use href="#i-check"/></svg>Fixed-price packages</span>
+        <span><svg><use href="#i-check"/></svg>Land, design &amp; finance in one place</span>
+        <span><svg><use href="#i-check"/></svg>Structural guarantee</span>
+      </div>
+    </div>
+
+    <form class="search" id="search" role="search" aria-label="Find a house and land package">
+      <div class="search-title"><strong>Find a house &amp; land package</strong><a href="#packages">Browse all packages</a></div>
+      <div class="field">
+        <label for="s-region">Region</label>
+        <select id="s-region" name="region">
+          <option value="">Any region</option>
+          <option>Ipswich</option>
+          <option>Logan</option>
+          <option>Moreton Bay</option>
+          <option>Brisbane South</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-budget">Max budget</label>
+        <select id="s-budget" name="budget">
+          <option value="">Any budget</option>
+          <option value="650000">Up to $650k</option>
+          <option value="750000">Up to $750k</option>
+          <option value="850000">Up to $850k</option>
+          <option value="1000000">Up to $1M</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-beds">Bedrooms</label>
+        <select id="s-beds" name="beds">
+          <option value="">Any</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" type="submit">Search packages</button>
+    </form>
+
+    <div class="hero-tabs" role="tablist" aria-label="Featured stories">
+      <button class="hero-tab" role="tab" aria-selected="true" data-go="0"><small>01</small><span>Move-in sooner with titled land</span></button>
+      <button class="hero-tab" role="tab" aria-selected="false" data-go="1"><small>02</small><span>Designs for every block</span></button>
+      <button class="hero-tab" role="tab" aria-selected="false" data-go="2"><small>03</small><span>Visit a display home</span></button>
+      <button class="hero-pause" aria-label="Pause slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor"><path class="ic-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Stats (Barratt Redrow / ABN pattern) ============ -->
+<section class="stats" aria-label="De Divine Group at a glance">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Packages available now</span></div>
+      <div class="stat"><b data-count="18">0</b><span>Partner estates</span></div>
+      <div class="stat"><b data-count="4.9" data-decimals="1" data-suffix="★">0</b><span>Average customer rating</span></div>
+      <div class="stat"><b data-count="25" data-suffix=" yr">0</b><span>Structural guarantee</span></div>
+    </div>
+    <p class="mock-note">Mockup figures: replace with verified numbers before launch.</p>
+  </div>
+</section>
+
+<!-- ============ Buyer stages (Home Collective pattern) ============ -->
+<section class="section" id="stages" aria-labelledby="stages-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Find your fit</span>
+        <h2 id="stages-title">Where are you <span class="tone">on your journey?</span></h2>
+      </div>
+      <p class="lead">Choose a stage and we'll show packages that suit it.</p>
+    </div>
+    <div class="stages">
+      <button class="stage" data-stage="first" aria-pressed="false">
+        <div class="media"><img src="https://www.barrattredrow.co.uk/~/media/Images/B/Barratt-Developments-V2/module-text-image/barratt-homes.jpg?h=320&amp;iar=0&amp;w=572" alt="" loading="lazy"></div>
+        <div class="stage-body"><h3>First home</h3><p>Get into the market with grant-ready packages.</p><span class="pill">Show packages</span></div>
+      </button>
+      <button class="stage" data-stage="family" aria-pressed="false">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/06/20020909/DAH_Amira_DisplayHome_Sept20_LR-27-1-1024x683.jpg" alt="" loading="lazy"></div>
+        <div class="stage-body"><h3>Growing family</h3><p>Four bedrooms, a second living area and room to play.</p><span class="pill">Show packages</span></div>
+      </button>
+      <button class="stage" data-stage="downsize" aria-pressed="false">
+        <div class="media"><img src="https://www.barrattredrow.co.uk/~/media/Images/B/Barratt-Developments-V2/module-text-image/redrow.jpg?h=320&amp;iar=0&amp;w=572" alt="" loading="lazy"></div>
+        <div class="stage-body"><h3>Downsizer</h3><p>Single-level, low-maintenance and close to everything.</p><span class="pill">Show packages</span></div>
+      </button>
+      <button class="stage" data-stage="invest" aria-pressed="false">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/06/20020526/DAH_Amira_DisplayHome_Sept20_LR-13-1024x683.jpg" alt="" loading="lazy"></div>
+        <div class="stage-body"><h3>Investor</h3><p>Strong-yield suburbs, dual-living options and depreciation reports.</p><span class="pill">Show packages</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Packages (Henley card data model) ============ -->
+<section class="section" id="packages" aria-labelledby="pkg-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">House &amp; Land Packages</span>
+        <h2 id="pkg-title">Packages ready <span class="tone">to secure today</span></h2>
+      </div>
+      <a class="link-arrow" href="#consult">Can't see the right fit? Talk to a land specialist</a>
+    </div>
+    <div class="filters" id="active-filters" aria-label="Active filters"></div>
+    <div class="grid-packages" id="pkg-grid"></div>
+    <p class="sr-only" aria-live="polite" id="pkg-live"></p>
+  </div>
+</section>
+
+<!-- ============ Group showcase tabs (NEX pattern, buyer-led) ============ -->
+<section class="section showcase" id="group" aria-labelledby="group-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The De Divine Group</span>
+        <h2 id="group-title">One group. <span class="tone">Everything you need to build.</span></h2>
+      </div>
+      <p class="lead">Each part of the group handles one step, so you deal with one team from your first enquiry to handover.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Group businesses">
+      <button class="tab" role="tab" id="t-homes" aria-controls="p-homes" aria-selected="true">Homes</button>
+      <button class="tab" role="tab" id="t-land" aria-controls="p-land" aria-selected="false" tabindex="-1">Land</button>
+      <button class="tab" role="tab" id="t-services" aria-controls="p-services" aria-selected="false" tabindex="-1">Finance &amp; design</button>
+      <button class="tab" role="tab" id="t-future" aria-controls="p-future" aria-selected="false" tabindex="-1">Commercial</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-homes" aria-labelledby="t-homes">
+      <div>
+        <div class="panel-count">Homes · 01/04</div>
+        <h3 data-brand>De Everest Homes</h3>
+        <span class="cat">House &amp; land packages | QLD</span>
+        <p>Our main building brand. Fixed-price house and land packages, a design range for every block width, and display homes you can walk through before you commit.</p>
+        <span class="status">Building now</span>
+        <div style="margin-top:1.4rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <a class="btn btn-ink" href="#packages">View packages</a>
+          <a class="btn btn-ghost" href="#consult">Book a display visit</a>
+        </div>
+      </div>
+      <div class="media"><img src="https://nexbg.com.au/storage/app/media/Businesses/OtherBusiness/aria-ondisplay-huntlee-alfresco-1200x850.jpg" alt="Display home alfresco area opening onto a lawn" loading="lazy"></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-land" aria-labelledby="t-land" hidden>
+      <div>
+        <div class="panel-count">Land · 02/04</div>
+        <h3>De Divine Land</h3>
+        <span class="cat">Land partnerships | QLD</span>
+        <p>We secure titled and soon-to-title lots in established and emerging estates, so every package starts on land we've already checked for slope, soil class and site costs.</p>
+        <span class="status">18 partner estates</span>
+        <div style="margin-top:1.4rem"><a class="btn btn-ink" href="#land">Have land? Partner with us</a></div>
+      </div>
+      <div class="media"><img src="https://www.barrattredrow.co.uk/~/media/Images/B/Barratt-Developments-V2/module-image-content-signpost/sustainability.jpg?h=262&amp;iar=0&amp;w=368" alt="Row of new homes beside a lake" loading="lazy"></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-services" aria-labelledby="t-services" hidden>
+      <div>
+        <div class="panel-count">Finance &amp; design · 03/04</div>
+        <h3>De Divine Studio &amp; Finance</h3>
+        <span class="cat">Design studio · Broker partners | QLD</span>
+        <p>Choose colours, fixtures and upgrades with an in-house designer, and get pre-approval through our broker partners, all before you sign.</p>
+        <span class="status">Free appointments</span>
+        <div style="margin-top:1.4rem"><a class="btn btn-ink" href="#consult">Book a design session</a></div>
+      </div>
+      <div class="media"><img src="https://nexbg.com.au/storage/app/media/Businesses/OtherBusiness/MyChoiceDesignStudio/mychoicedesignstudio-4-1920x1080.jpg" alt="Design studio with material samples" loading="lazy"></div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-future" aria-labelledby="t-future" hidden>
+      <div>
+        <div class="panel-count">Commercial · 04/04</div>
+        <h3>Commercial projects</h3>
+        <span class="cat">Ad hoc &amp; commercial builds | Coming later</span>
+        <p>A future arm for commercial buildings and one-off construction projects. Register your interest and we'll be in touch when it opens.</p>
+        <span class="status soon">Coming later</span>
+        <div style="margin-top:1.4rem"><a class="btn btn-ghost" href="#consult">Register interest</a></div>
+      </div>
+      <div class="media"><img src="https://nexbg.com.au/storage/app/media/Businesses/Manufacturing/Supaloc/Supaloc-3-1920x1080.jpg" alt="Steel building frame under construction" loading="lazy"></div>
+    </div>
+
+    <div class="panel-nav">
+      <button class="round" id="tab-prev" aria-label="Previous business"><svg><use href="#i-arrow-l"/></svg></button>
+      <button class="round" id="tab-next" aria-label="Next business"><svg><use href="#i-arrow-r"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Your team (Home Collective one-stop pattern) ============ -->
+<section class="section" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">One team</span>
+        <h2 id="team-title">Specialists for <span class="tone">every step</span></h2>
+      </div>
+      <a class="link-arrow" href="#consult">Meet the team</a>
+    </div>
+    <div class="team">
+      <article class="team-card reveal">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/04/20033930/933ce5dba2927f4f52471d9172915895.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Land specialists</h3><p>Shortlist lots by budget, school zone and commute.</p></div>
+      </article>
+      <article class="team-card reveal">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/04/20033935/1164a0a0c9c69c5e001b6b020ebd6328.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>New home consultants</h3><p>Match a design to your block and lock in a fixed price.</p></div>
+      </article>
+      <article class="team-card reveal">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/04/20033941/01085030ee31b548cc19ef9c3c67fb4f.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Interior designers</h3><p>Choose finishes in our studio with no surprise upgrades.</p></div>
+      </article>
+      <article class="team-card reveal">
+        <div class="media"><img src="https://s3.ap-southeast-2.amazonaws.com/assets.jb.home-collective.com.au/app/uploads/2023/04/20033924/21f1cc5cb77b4066ff32e193115213a5.png" alt="" loading="lazy"></div>
+        <div class="body"><h3>Finance partners</h3><p>Pre-approval, grants and construction loans explained.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ How it works ============ -->
+<section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">From enquiry to keys <span class="tone">in four steps</span></h2>
+      </div>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0">
+      <li class="step reveal"><h3>Choose your land</h3><p>Pick a titled lot, or one titling soon, from our partner estates.</p></li>
+      <li class="step reveal"><h3>Pick your design</h3><p>We match designs to your block's width, orientation and budget.</p></li>
+      <li class="step reveal"><h3>Fix your price</h3><p>One contract covering site costs and inclusions. No hidden extras.</p></li>
+      <li class="step reveal"><h3>Build &amp; move in</h3><p>Track progress in your portal, then collect your keys.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Mission, vision, values (NEX, compacted) ============ -->
+<section class="section values on-dark" id="about" aria-labelledby="values-title">
+  <div class="media"><img src="https://nexbg.com.au/storage/app/media/Homepage/OurValues/trust-values-1920x1080.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <span class="eyebrow">About De Divine Group</span>
+    <h2 id="values-title">Built on <span class="tone">higher standards</span></h2>
+    <div class="mv">
+      <div><h3>Our mission</h3><p>Make owning a new home simpler by bringing land, design, finance and construction together under one trusted group.</p></div>
+      <div><h3>Our vision</h3><p>To be the most trusted house-and-land builder in the communities we build in, measured by the families who recommend us.</p></div>
+    </div>
+    <div class="value-grid">
+      <div class="value reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><h3>Transparent</h3><p>Fixed prices and clear inclusions from day one.</p></div>
+      <div class="value reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg><h3>People first</h3><p>One point of contact who knows your build.</p></div>
+      <div class="value reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 3 7 7 .6-5.3 4.7L18.3 22 12 18l-6.3 4 1.6-7.7L2 9.6 9 9z"/></svg><h3>Quality</h3><p>Independent inspections at every stage.</p></div>
+      <div class="value reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20 10 6l4 7 3-4 4 11z"/></svg><h3>Aim higher</h3><p>Energy-efficient homes built for the long term.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reviews (fixes HC / Scott Park gap) ============ -->
+<section class="section" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Customer stories</span>
+        <h2 id="reviews-title">Families who <span class="tone">built with us</span></h2>
+      </div>
+      <div class="rating-summary"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><span>from 312 reviews <small>(mockup)</small></span></div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal" style="margin:0"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>"The land team found us a titled lot within our budget, and the price didn't move once."</blockquote><footer><b>Priya &amp; Arjun</b>First home buyers · Ipswich</footer></figure>
+      <figure class="review reveal" style="margin:0"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>"One contact from start to finish. We always knew exactly what stage our build was at."</blockquote><footer><b>The Nguyen family</b>Growing family · Logan</footer></figure>
+      <figure class="review reveal" style="margin:0"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>"Downsizing felt easy. Single level, low maintenance and finished on time."</blockquote><footer><b>Margaret T.</b>Downsizer · Moreton Bay</footer></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Landowners (Bellway / Barratt Redrow "Land") ============ -->
+<section class="section" id="land" aria-labelledby="land-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="land">
+      <div class="media"><img src="https://cdn.bellway.co.uk/cdn-cgi/image/fit=cover,quality=65,format=auto,width=900/plc/media/home/Bellway-Manchester-HazelFold-External.webp" alt="Street of new homes in a growing estate" loading="lazy"></div>
+      <div class="land-body on-dark">
+        <span class="eyebrow">For landowners &amp; developers</span>
+        <h2 id="land-title">Have land? <span class="tone">Let's partner.</span></h2>
+        <p>We work with landowners, developers and estate managers to turn lots into ready-to-sell house and land packages.</p>
+        <ul>
+          <li>Joint ventures and lot take-up agreements</li>
+          <li>House-and-land marketing across our channels</li>
+          <li>Fast, fixed-price building for estate releases</li>
+        </ul>
+        <div><a class="btn btn-gold" href="#consult">Talk to our land team</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Consult form ============ -->
+<section class="section" id="consult" aria-labelledby="consult-title" style="padding-top:0">
+  <div class="wrap consult">
+    <div class="consult-aside">
+      <span class="eyebrow">Free 30-minute consult</span>
+      <h2 id="consult-title">Let's find <span class="tone">your package</span></h2>
+      <p class="lead">Tell us a little about you and a specialist will call within one business day.</p>
+      <ul>
+        <li><svg><use href="#i-check"/></svg><div><b>Land shortlist</b>Lots matched to your budget and suburbs.</div></li>
+        <li><svg><use href="#i-check"/></svg><div><b>Design match</b>Designs that fit your block, with a fixed price.</div></li>
+        <li><svg><use href="#i-check"/></svg><div><b>Finance check</b>An indication of borrowing power and grants.</div></li>
+      </ul>
+    </div>
+    <form class="form" id="consult-form" novalidate>
+      <div class="field"><label for="f-first">First name</label><input id="f-first" name="first" autocomplete="given-name" required><span class="error"></span></div>
+      <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last" autocomplete="family-name" required><span class="error"></span></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="error"></span></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="error"></span></div>
+      <fieldset class="field full" style="border:0;padding:0;margin:0">
+        <legend style="font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem">Do you already own land?</legend>
+        <div class="seg">
+          <input type="radio" id="land-no" name="land" value="no" checked><label for="land-no">No, I need a package</label>
+          <input type="radio" id="land-yes" name="land" value="yes"><label for="land-yes">Yes, I have land</label>
+          <input type="radio" id="land-dev" name="land" value="developer"><label for="land-dev">I'm a landowner / developer</label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-region">Preferred region</label>
+        <select id="f-region" name="region"><option value="">Not sure yet</option><option>Ipswich</option><option>Logan</option><option>Moreton Bay</option><option>Brisbane South</option></select>
+      </div>
+      <p class="consent full">By submitting, you agree to be contacted by <span data-brand>De Everest Homes</span>, part of De Divine Group. See our privacy policy.</p>
+      <div class="full"><button class="btn btn-gold" type="submit">Book my consult</button></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer with endorsement line ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="endorse">
+      <p><b data-brand>De Everest Homes</b> is proudly part of <b>De Divine Group</b>, bringing land, design, finance and construction together.</p>
+      <a class="btn btn-gold" href="#consult">Book a consult</a>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="De Divine Group home">
+          <svg class="logo-mark" viewBox="0 0 64.8 72" aria-hidden="true"><use href="#i-mono"/></svg>
+          <span class="logo-word">DeDivine Group</span>
+        </a>
+        <p style="margin:0 0 .5rem">1a/19 Musgrave Street, West End, Brisbane QLD 4101</p>
+        <p style="margin:0"><a href="tel:+61712345678">+61 7 1234 5678</a> · <a href="mailto:hello@dedivinegroup.com.au">hello@dedivinegroup.com.au</a></p>
+      </div>
+      <div><h3>Buy</h3><ul><li><a href="#packages">House &amp; land packages</a></li><li><a href="#stages">Find your fit</a></li><li><a href="#how">How it works</a></li><li><a href="#consult">Display homes</a></li></ul></div>
+      <div><h3>Group</h3><ul><li><a href="#about">About us</a></li><li><a href="#group">Our businesses</a></li><li><a href="#about">Leadership</a></li><li><a href="#about">News</a></li></ul></div>
+      <div><h3>Work with us</h3><ul><li><a href="#land">Landowners</a></li><li><a href="#">Trades</a></li><li><a href="#">Suppliers</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="acknowledge">De Divine Group acknowledges the Traditional Custodians of the lands on which we build, and pays respect to Elders past and present.</div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> DeDivine Group Pty Ltd · ABN 00 000 000 000 · QBCC licence no. 0000000 (placeholder)</span>
+      <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a><a href="#">Sitemap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="mobile-cta">
+  <a class="btn btn-ghost" href="#packages">Packages</a>
+  <a class="btn btn-ink" href="#consult">Book a consult</a>
+</div>
+
+<!-- Compare tray + dialog -->
+<div class="compare-tray" id="compare-tray" aria-live="polite">
+  <span id="compare-text">0 selected</span>
+  <button class="btn btn-gold btn-sm" id="compare-open">Compare</button>
+</div>
+<dialog id="compare-dlg" aria-labelledby="cmp-title">
+  <div class="dlg-head"><h2 id="cmp-title">Compare packages</h2><button class="dlg-close" aria-label="Close" id="compare-close">×</button></div>
+  <div class="table-wrap"><table id="compare-table"></table></div>
+</dialog>
+
+<!-- Mockup-only naming switch -->
+<div class="mock-switch" id="mock-switch" role="group" aria-label="Mockup brand name">
+  <p>Mockup: brand name <button class="min" aria-label="Collapse" aria-expanded="true">–</button></p>
+  <div class="seg">
+    <input type="radio" id="b-homes" name="brand" value="De Everest Homes" checked><label for="b-homes">Homes</label>
+    <input type="radio" id="b-build" name="brand" value="De Everest Build"><label for="b-build">Build</label>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 });
+
+  /* ---------- Image fallback (hotlinked placeholders may be blocked) ---------- */
+  const guard = img => {
+    const fail = () => img.closest('.media')?.classList.add('img-failed');
+    if (img.complete && img.naturalWidth === 0) fail();
+    img.addEventListener('error', fail, { once: true });
+  };
+  const guardAll = (root = document) => $$('.media img', root).forEach(guard);
+  guardAll();
+
+  /* ---------- Header: shrink on scroll + mobile drawer ---------- */
+  const header = $('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const menuBtn = $('.menu-btn'), drawer = $('#drawer');
+  const setDrawer = open => {
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => setDrawer(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  $$('a', drawer).forEach(a => a.addEventListener('click', () => setDrawer(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+
+  /* ---------- Hero slider (numbered tabs, pausable, reduced-motion aware) ---------- */
+  const hero = $('.hero'), slides = $$('.hero-slide'), heroTabs = $$('.hero-tab');
+  const pauseBtn = $('.hero-pause');
+  const SLIDE_MS = 6500;
+  let current = 0, timer = null, paused = reduce;
+  const go = i => {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('active', n === current));
+    heroTabs.forEach((t, n) => {
+      t.setAttribute('aria-selected', n === current);
+      t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+    });
+    schedule();
+  };
+  const schedule = () => { clearTimeout(timer); if (!paused) timer = setTimeout(() => go(current + 1), SLIDE_MS); };
+  const setPaused = p => {
+    paused = p; hero.classList.toggle('paused', p);
+    pauseBtn.setAttribute('aria-pressed', p);
+    pauseBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+    $('.ic-pause', pauseBtn).setAttribute('d', p ? 'M8 5v14l11-7z' : 'M7 5h3v14H7zM14 5h3v14h-3z');
+    schedule();
+  };
+  heroTabs.forEach(t => t.addEventListener('click', () => go(+t.dataset.go)));
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  hero.addEventListener('focusin', () => { clearTimeout(timer); hero.classList.add('paused'); });
+  hero.addEventListener('focusout', () => { if (!paused) { hero.classList.remove('paused'); schedule(); } });
+  setPaused(paused);
+
+  /* ---------- Count-up stats ---------- */
+  const countUp = el => {
+    const end = +el.dataset.count, dec = +(el.dataset.decimals || 0), suf = el.dataset.suffix || '';
+    if (reduce) { el.textContent = end.toFixed(dec) + suf; return; }
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => {
+      const p = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    if (e.target.dataset.count) countUp(e.target); else e.target.classList.add('in');
+    io.unobserve(e.target);
+  }), { threshold: .2 });
+  $$('[data-count], .reveal').forEach(el => io.observe(el));
+
+  /* ---------- Package data (sample) ---------- */
+  const IMG = 'https://nexbg.com.au/storage/app/media/Businesses/Residential/';
+  const packages = [
+    { id: 1, name: 'The Kosciuszko 28', estate: 'Ridgeview Estate', suburb: 'Ripley', region: 'Ipswich', lot: 214, lotSize: 375, house: 262, beds: 4, baths: 2, cars: 2, price: 849000, land: 'Titled', stages: ['family'], tag: 'Fixed site costs', img: IMG + 'CompleteByMJH/completemjh-3-1920x1080.jpg' },
+    { id: 2, name: 'The Summit 19', estate: 'Highfield Rise', suburb: 'Springfield Rise', region: 'Ipswich', lot: 88, lotSize: 300, house: 178, beds: 3, baths: 2, cars: 1, price: 689000, land: 'Titles Mar 2027', stages: ['first', 'invest'], tag: 'First home ready', img: IMG + 'ArdenHomes/arden-homes2.jpg' },
+    { id: 3, name: 'The Alpine 24', estate: 'Lakes Edge', suburb: 'Yarrabilba', region: 'Logan', lot: 41, lotSize: 450, house: 224, beds: 4, baths: 2, cars: 2, price: 729000, land: 'Titled', stages: ['family', 'first'], tag: 'Move in 2027', img: IMG + 'WeeksHomes/Weeks-1-1920x1080.jpg' },
+    { id: 4, name: 'The Ridge 21 Duo', estate: 'Northgate', suburb: 'Park Ridge', region: 'Logan', lot: 132, lotSize: 600, house: 236, beds: 5, baths: 3, cars: 2, price: 819000, land: 'Titles Jun 2027', stages: ['invest'], tag: 'Dual living', img: IMG + 'BrightonHomes/Brighton-9.jpg' },
+    { id: 5, name: 'The Valley 17', estate: 'Coastal Green', suburb: 'Caboolture West', region: 'Moreton Bay', lot: 9, lotSize: 420, house: 168, beds: 3, baths: 2, cars: 2, price: 779000, land: 'Titled', stages: ['downsize'], tag: 'Single level', img: IMG + 'WilsonHomes/Wilson-6.jpg' },
+    { id: 6, name: 'The Everest 32', estate: 'Coastal Green', suburb: 'North Lakes', region: 'Moreton Bay', lot: 57, lotSize: 512, house: 298, beds: 5, baths: 3, cars: 2, price: 985000, land: 'Titled', stages: ['family'], tag: 'Display home design', img: IMG + 'McDonaldJonesHomes/McDonaldJones-2-1920x1080.jpg' },
+    { id: 7, name: 'The Haven 18', estate: 'Wyong Grove', suburb: 'Rochedale', region: 'Brisbane South', lot: 23, lotSize: 400, house: 172, beds: 3, baths: 2, cars: 2, price: 719000, land: 'Titles Feb 2027', stages: ['downsize', 'first'], tag: 'Low maintenance', img: IMG + 'AVJennings/avjennings-1.jpg' },
+    { id: 8, name: 'The Crest 26', estate: 'Hillside Park', suburb: 'Heathwood', region: 'Brisbane South', lot: 105, lotSize: 448, house: 248, beds: 4, baths: 2, cars: 2, price: 799000, land: 'Titled', stages: ['family', 'invest'], tag: 'Fixed site costs', img: 'https://nexbg.com.au/storage/app/media/MediaGallery/Brand/MojoHomes/2026-updated-images/mojo-horizon-32-living-kitchen.jpg' }
+  ];
+  const STAGE_LABEL = { first: 'First home', family: 'Growing family', downsize: 'Downsizer', invest: 'Investor' };
+
+  const state = { region: '', budget: 0, beds: 0, stage: '' };
+  const saved = new Set(JSON.parse(localStorage.getItem('dd-saved') || '[]'));
+  const compare = new Set();
+
+  const grid = $('#pkg-grid'), live = $('#pkg-live'), filtersEl = $('#active-filters');
+
+  const card = p => `
+    <article class="pkg">
+      <div class="media" style="position:relative">
+        <img src="${p.img}" alt="${p.name} facade, ${p.suburb}" loading="lazy">
+        <div class="pkg-tags"><span class="tag gold">${p.tag}</span><span class="tag">${p.land}</span></div>
+        <button class="save" data-save="${p.id}" aria-pressed="${saved.has(p.id)}" aria-label="Save ${p.name}"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="pkg-body">
+        <span class="pkg-loc">${p.estate} · ${p.suburb}, ${p.region}</span>
+        <h3>${p.name}</h3>
+        <div class="specs" aria-label="${p.beds} bedrooms, ${p.baths} bathrooms, ${p.cars} car spaces">
+          <span><svg><use href="#i-bed"/></svg>${p.beds}</span>
+          <span><svg><use href="#i-bath"/></svg>${p.baths}</span>
+          <span><svg><use href="#i-car"/></svg>${p.cars}</span>
+          <span>${p.house} m² home</span>
+        </div>
+        <div class="facts"><span>Lot <b>${p.lot}</b></span><span>Land <b>${p.lotSize} m²</b></span></div>
+        <div class="pkg-foot">
+          <div class="price"><small>Fixed package price</small><b>${fmt(p.price)}</b></div>
+          <label class="compare-toggle"><input type="checkbox" data-compare="${p.id}" ${compare.has(p.id) ? 'checked' : ''}>Compare</label>
+        </div>
+        <a class="btn btn-ink btn-sm" href="#consult" data-enquire="${p.id}">Enquire about this package</a>
+      </div>
+    </article>`;
+
+  const render = () => {
+    const list = packages.filter(p =>
+      (!state.region || p.region === state.region) &&
+      (!state.budget || p.price <= state.budget) &&
+      (!state.beds || p.beds >= state.beds) &&
+      (!state.stage || p.stages.includes(state.stage)));
+    grid.innerHTML = list.length ? list.map(card).join('')
+      : `<div class="empty"><h3>No packages match those filters</h3><p>Try widening your budget or region, or <a href="#consult">ask a land specialist</a> about upcoming releases.</p></div>`;
+    guardAll(grid);
+
+    const chips = [];
+    if (state.region) chips.push(['region', state.region]);
+    if (state.budget) chips.push(['budget', 'Up to ' + fmt(state.budget)]);
+    if (state.beds) chips.push(['beds', state.beds + '+ beds']);
+    if (state.stage) chips.push(['stage', STAGE_LABEL[state.stage]]);
+    filtersEl.innerHTML = chips.map(([k, v]) => `<button class="chip" aria-pressed="true" data-clear="${k}" aria-label="Remove filter ${v}">${v}<span class="x" aria-hidden="true">×</span></button>`).join('')
+      + (chips.length ? `<button class="chip" data-clear="all">Clear all</button>` : '')
+      + `<span class="result-count">${list.length} of ${packages.length} packages</span>`;
+    live.textContent = `${list.length} packages shown`;
+
+    $$('.stage').forEach(s => s.setAttribute('aria-pressed', s.dataset.stage === state.stage));
+  };
+
+  filtersEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-clear]'); if (!b) return;
+    const k = b.dataset.clear;
+    if (k === 'all') Object.assign(state, { region: '', budget: 0, beds: 0, stage: '' });
+    else state[k] = k === 'region' || k === 'stage' ? '' : 0;
+    syncSearch(); render();
+  });
+
+  const syncSearch = () => {
+    $('#s-region').value = state.region;
+    $('#s-budget').value = state.budget || '';
+    $('#s-beds').value = state.beds || '';
+  };
+
+  $('#search').addEventListener('submit', e => {
+    e.preventDefault();
+    state.region = $('#s-region').value;
+    state.budget = +$('#s-budget').value || 0;
+    state.beds = +$('#s-beds').value || 0;
+    render();
+    $('#packages').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  $$('.stage').forEach(s => s.addEventListener('click', () => {
+    state.stage = state.stage === s.dataset.stage ? '' : s.dataset.stage;
+    render();
+    $('#packages').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  grid.addEventListener('click', e => {
+    const sv = e.target.closest('[data-save]');
+    if (sv) {
+      const id = +sv.dataset.save;
+      saved.has(id) ? saved.delete(id) : saved.add(id);
+      sv.setAttribute('aria-pressed', saved.has(id));
+      localStorage.setItem('dd-saved', JSON.stringify([...saved]));
+    }
+    const enq = e.target.closest('[data-enquire]');
+    if (enq) {
+      const p = packages.find(x => x.id === +enq.dataset.enquire);
+      const r = $('#f-region'); if (r) r.value = p.region;
+    }
+  });
+
+  /* ---------- Compare (max 3) ---------- */
+  const tray = $('#compare-tray'), dlg = $('#compare-dlg');
+  const updateTray = () => {
+    $('#compare-text').textContent = `${compare.size} of 3 selected`;
+    tray.classList.toggle('show', compare.size > 0);
+    $('#compare-open').disabled = compare.size < 2;
+  };
+  grid.addEventListener('change', e => {
+    const cb = e.target.closest('[data-compare]'); if (!cb) return;
+    const id = +cb.dataset.compare;
+    if (cb.checked) {
+      if (compare.size >= 3) { cb.checked = false; $('#compare-text').textContent = 'Compare up to 3 packages'; return; }
+      compare.add(id);
+    } else compare.delete(id);
+    updateTray();
+  });
+  $('#compare-open').addEventListener('click', () => {
+    const rows = [...compare].map(id => packages.find(p => p.id === id));
+    const row = (label, fn) => `<tr><th scope="row">${label}</th>${rows.map(p => `<td>${fn(p)}</td>`).join('')}</tr>`;
+    $('#compare-table').innerHTML =
+      `<thead><tr><th></th>${rows.map(p => `<th scope="col" style="color:var(--ink)">${p.name}</th>`).join('')}</tr></thead><tbody>` +
+      row('Price', p => `<b>${fmt(p.price)}</b>`) + row('Estate', p => `${p.estate}, ${p.suburb}`) +
+      row('Region', p => p.region) + row('Lot / land', p => `Lot ${p.lot} · ${p.lotSize} m²`) +
+      row('Home size', p => `${p.house} m²`) + row('Bed / bath / car', p => `${p.beds} / ${p.baths} / ${p.cars}`) +
+      row('Land status', p => p.land) + row('Best for', p => p.stages.map(s => STAGE_LABEL[s]).join(', ')) + '</tbody>';
+    dlg.showModal();
+  });
+  $('#compare-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- Group tabs (ARIA tabs + arrow keys + prev/next) ---------- */
+  const tabs = $$('.tab');
+  const selectTab = (i, focus) => {
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, n) => {
+      const on = n === i;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  const activeTab = () => tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') selectTab(i + 1, true);
+      if (e.key === 'ArrowLeft') selectTab(i - 1, true);
+      if (e.key === 'Home') selectTab(0, true);
+      if (e.key === 'End') selectTab(tabs.length - 1, true);
+    });
+  });
+  $('#tab-prev').addEventListener('click', () => selectTab(activeTab() - 1));
+  $('#tab-next').addEventListener('click', () => selectTab(activeTab() + 1));
+
+  /* ---------- Consult form validation (no data is sent) ---------- */
+  const form = $('#consult-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true, first = null;
+    $$('input[required]', form).forEach(inp => {
+      const f = inp.closest('.field'), err = $('.error', f);
+      let msg = '';
+      if (!inp.value.trim()) msg = 'Required';
+      else if (inp.type === 'email' && !/^\S+@\S+\.\S+$/.test(inp.value)) msg = 'Enter a valid email';
+      else if (inp.type === 'tel' && inp.value.replace(/\D/g, '').length < 8) msg = 'Enter a valid phone number';
+      f.classList.toggle('invalid', !!msg); err.textContent = msg;
+      inp.setAttribute('aria-invalid', !!msg);
+      if (msg) { ok = false; first ??= inp; }
+    });
+    if (!ok) { first.focus(); return; }
+    const name = $('#f-first').value.trim();
+    form.innerHTML = `<div class="success" role="status">Thanks ${name.replace(/[<>&"]/g, '')}, a specialist will call you within one business day. (Mockup: nothing was sent.)</div>`;
+  });
+
+  /* ---------- Mockup brand-name switch (Homes vs Build) ---------- */
+  const applyBrand = name => {
+    $$('[data-brand]').forEach(el => el.textContent = name);
+    localStorage.setItem('dd-brand', name);
+  };
+  const storedBrand = localStorage.getItem('dd-brand');
+  if (storedBrand) { const r = $(`input[name="brand"][value="${storedBrand}"]`); if (r) r.checked = true; applyBrand(storedBrand); }
+  $$('input[name="brand"]').forEach(r => r.addEventListener('change', () => applyBrand(r.value)));
+  const sw = $('#mock-switch'), minBtn = $('.min', sw);
+  minBtn.addEventListener('click', () => {
+    const c = sw.classList.toggle('collapsed');
+    minBtn.textContent = c ? '+' : '–';
+    minBtn.setAttribute('aria-expanded', !c);
+    minBtn.setAttribute('aria-label', c ? 'Expand' : 'Collapse');
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+  render(); updateTray();
+})();
+</script>
+</body>
+</html>

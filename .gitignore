@@ -1,0 +1,10 @@
+# Third-party reference copies and private brand source files: kept local, not published
+assets/group-references/
+# Research working files: kept local for now
+research_notes/
+reports/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
