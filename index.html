@@ -117,16 +117,17 @@ h3{font-size:1.15rem;font-weight:600}
 .hero-slide .media{position:absolute;inset:0}
 .hero-slide img{transform:scale(1.06);transition:transform 8s linear}
 .hero-slide.active img{transform:scale(1)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,26,43,.35) 0%,rgba(18,26,43,0) 28%,rgba(18,26,43,.55) 100%)}
-.hero-inner{padding:2.5rem 0 2.25rem;display:grid;gap:1.75rem}
-.hero-copy{justify-self:start;max-width:820px;background:rgba(244,242,238,.9);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);border-radius:var(--radius);padding:clamp(1.25rem,3vw,2.25rem);box-shadow:var(--shadow-lg);border-left:4px solid var(--gold-brand)}
-.hero-copy .eyebrow{color:#6e5b3b!important}
-.hero h1{color:var(--navy);font-size:clamp(2rem,4.2vw,3.25rem);max-width:none;margin-bottom:.4em;line-height:1.08}
-.hero h1 .tone{color:#2b3550;display:block}
-.hero-copy p{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:48ch;color:#2b3550;margin:0 0 1.25rem}
-.hero-meta{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.9rem;color:var(--navy);font-weight:500}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,26,43,.88) 0%,rgba(18,26,43,.7) 38%,rgba(18,26,43,.15) 72%,rgba(18,26,43,0) 100%),linear-gradient(180deg,rgba(18,26,43,.3) 0%,rgba(18,26,43,0) 30%,rgba(18,26,43,.6) 100%)}
+.hero-inner{padding:3.5rem 0 2.25rem;display:grid;gap:2rem}
+.hero-copy{justify-self:start;max-width:820px}
+.hero-copy .eyebrow{color:var(--gold-brand)!important}
+.hero-copy .eyebrow::before{background:var(--gold-brand)}
+.hero h1{color:var(--cream);font-size:clamp(2rem,4.2vw,3.4rem);max-width:none;margin-bottom:.45em;line-height:1.08;text-shadow:0 2px 24px rgba(18,26,43,.35)}
+.hero h1 .tone{color:var(--gold-brand);display:block}
+.hero-copy p{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:50ch;color:rgba(244,242,238,.9);margin:0 0 1.25rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.9rem;color:var(--silver);font-weight:500}
 .hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
-.hero-meta svg{width:16px;height:16px;color:#6e5b3b}
+.hero-meta svg{width:16px;height:16px;color:var(--gold-brand)}
 .hero-caption{position:absolute;right:1.25rem;top:1.25rem;font-size:.75rem;letter-spacing:.06em;color:rgba(255,255,255,.7);background:rgba(18,26,43,.35);padding:.35rem .7rem;border-radius:999px;backdrop-filter:blur(6px)}
 
 /* Tabbed search (Simonds pattern) */
@@ -671,7 +672,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow" style="color:var(--gold-2)">House &amp; Land Packages · South East QLD</span>
+      <span class="eyebrow">House &amp; Land Packages · South East QLD</span>
       <h1 id="hero-title">Land, home and finance. <span class="tone">One group, one fixed price.</span></h1>
       <p>Titled land in growing South East QLD suburbs, a <span data-brand>De Everest Homes</span> design that suits your block, and a loan that fits, all arranged by one team.</p>
       <div class="hero-meta">
