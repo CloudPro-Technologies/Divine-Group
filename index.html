@@ -736,10 +736,10 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
 <section class="stats" aria-label="De Divine Group at a glance">
   <div class="wrap">
     <div class="stats-grid">
-      <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Packages available now</span></div>
-      <div class="stat"><b data-count="18">0</b><span>Partner estates across SE QLD</span></div>
-      <div class="stat"><b data-count="4.9" data-decimals="1" data-suffix="★">0</b><span>Average customer rating</span></div>
-      <div class="stat"><b data-count="4">0</b><span>Display villages across SE QLD</span></div>
+      <div class="stat"><b data-count="120" data-suffix="+">120+</b><span>Packages available now</span></div>
+      <div class="stat"><b data-count="18">18</b><span>Partner estates across SE QLD</span></div>
+      <div class="stat"><b data-count="4.9" data-decimals="1" data-suffix="★">4.9★</b><span>Average customer rating</span></div>
+      <div class="stat"><b data-count="4">4</b><span>Display villages across SE QLD</span></div>
     </div>
     <p class="mock-note">Mockup figures: replace with verified numbers before launch.</p>
   </div>
@@ -1478,7 +1478,11 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   /* ================= Packages: state, filter, sort, render ================= */
   const blank = { region: '', budget: 0, beds: 0, baths: 0, storeys: 0, landsize: 0, landStatus: '', stage: '', savedOnly: false };
   const state = { ...blank, sort: 'rec', view: 'grid' };
-  const saved = new Set(JSON.parse(localStorage.getItem('dd-saved') || '[]'));
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  let saved; try { saved = new Set(JSON.parse(store.get('dd-saved') || '[]')); } catch (e) { saved = new Set(); }
   const compare = new Map();   // key -> item
   const grid = $('#pkg-grid'), live = $('#pkg-live'), filtersEl = $('#active-filters');
   const isTitled = p => p.land === 'Titled';
@@ -1631,7 +1635,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
     const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 40) moveCar(car, dx < 0 ? 1 : -1); touchX = null;
   });
 
-  const updateSaved = () => { $('#saved-count').textContent = saved.size || ''; localStorage.setItem('dd-saved', JSON.stringify([...saved])); };
+  const updateSaved = () => { $('#saved-count').textContent = saved.size || ''; store.set('dd-saved', JSON.stringify([...saved])); };
   $('#saved-link').addEventListener('click', () => { if (saved.size) { state.savedOnly = true; setView('grid'); } else toast('Tap the heart on any package to save it'); });
 
   grid.addEventListener('click', e => {
@@ -1913,8 +1917,8 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   });
 
   /* ================= Mockup brand-name switch ================= */
-  const applyBrand = name => { $$('[data-brand]').forEach(el => el.textContent = name); localStorage.setItem('dd-brand', name); };
-  const storedBrand = localStorage.getItem('dd-brand');
+  const applyBrand = name => { $$('[data-brand]').forEach(el => el.textContent = name); store.set('dd-brand', name); };
+  const storedBrand = store.get('dd-brand');
   if (storedBrand) { const r = $(`input[name="brand"][value="${storedBrand}"]`); if (r) r.checked = true; applyBrand(storedBrand); }
   $$('input[name="brand"]').forEach(r => r.addEventListener('change', () => applyBrand(r.value)));
   const sw = $('#mock-switch'), minBtn = $('.min', sw);
