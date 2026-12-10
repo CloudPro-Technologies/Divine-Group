@@ -207,6 +207,7 @@ h3{font-size:1.15rem;font-weight:600}
 .result-count{margin-left:auto;font-size:.9rem;color:var(--muted)}
 .result-count b{color:var(--ink)}
 .grid-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-packages[hidden]{display:none}
 .pkg{background:var(--paper);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s}
 .pkg:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .pkg.flash{animation:flash 1.6s var(--ease)}
@@ -300,6 +301,8 @@ h3{font-size:1.15rem;font-weight:600}
 .design-specs b{display:block;font-size:1.15rem;color:var(--ink);font-weight:600}
 .design-price{display:flex;align-items:end;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--line);margin-bottom:1rem}
 .design-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.design-actions .btn{padding-inline:1.1rem;white-space:nowrap}
+#design-brochure{padding-inline:.95rem}
 
 /* ============ Home finder quiz band ============ */
 .quiz-band{display:grid;grid-template-columns:1.1fr 1fr;border-radius:calc(var(--radius) + 6px);overflow:hidden;background:var(--gold-wash);box-shadow:var(--shadow)}
@@ -482,13 +485,17 @@ h3{font-size:1.15rem;font-weight:600}
 .compare-tray{position:fixed;left:50%;bottom:1rem;transform:translate(-50%,160%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:.45rem .45rem .45rem .6rem;display:flex;gap:.75rem;align-items:center;box-shadow:var(--shadow-lg);transition:transform .3s var(--ease)}
 .compare-tray.show{transform:translate(-50%,0)}
 .tray-thumbs{display:flex}
+.tray-x{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none}
+.tray-x:hover{background:rgba(255,255,255,.22)}
 .tray-thumbs .media{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);margin-left:-10px}
 .tray-thumbs .media:first-child{margin-left:0}
 dialog{border:0;border-radius:var(--radius);padding:0;max-width:min(980px,94vw);width:100%;box-shadow:var(--shadow-lg);color:var(--text)}
 dialog::backdrop{background:rgba(18,26,43,.6)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
 .dlg-head h2{font-size:1.4rem;margin:0}
-.dlg-close{background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1;color:inherit}
+.dlg-close{background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1;color:inherit;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.dlg-close:hover{background:rgba(127,127,127,.15)}
+.quiz-band .tone{color:var(--gold-ink)}
 .table-wrap{overflow:auto;padding:0 1.4rem 1rem}
 table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:1rem}
 th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--mist);vertical-align:top}
@@ -517,7 +524,9 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
 @media (max-width:1180px){
   .nav-links,.phone{display:none}
   .menu-btn{display:block}
-  .personas{grid-template-columns:repeat(3,1fr)}
+  .personas{grid-template-columns:repeat(6,1fr)}
+  .persona{grid-column:span 2}
+  .persona:nth-child(n+4){grid-column:span 3}
   .display-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:1080px){
@@ -535,7 +544,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   .stat{border-top:1px solid rgba(255,255,255,.1)}
   .grid-packages,.reviews,.panel,.land,.consult,.mv,.foot-grid,.ready,.quiz-band,.display-grid{grid-template-columns:1fr}
   .personas{grid-template-columns:1fr 1fr}
-  .persona{min-height:250px}
+  .persona,.persona:nth-child(n+4){grid-column:auto;min-height:250px}
   .persona-body p{display:none}
   .persona-body{padding:1rem}
   .persona:last-child{grid-column:1/-1}
@@ -543,7 +552,8 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   .g-item{border-left:0;border-top:1px solid var(--mist)}
   .search-body{grid-template-columns:1fr}
   .form,.filter-grid{grid-template-columns:1fr}
-  .hero-tab span{display:none}
+  .hero-tabs .hero-tab:not([aria-selected="true"]) span{display:none}
+  .hero-tab[aria-selected="true"]{flex:3}
   .hero-caption{display:none}
   .nav-cta .btn{display:none}
   .logo-word{font-size:.82rem;letter-spacing:.26em}
@@ -551,6 +561,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   .mock-switch{bottom:5rem}
   .result-count{width:100%;margin-left:0}
   .compare-tray{bottom:5rem}
+  body:has(.compare-tray.show) .mock-switch{display:none}
   .facades{grid-template-columns:repeat(3,1fr)}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .g-tile.wide{grid-column:span 2}
@@ -662,7 +673,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
     <div class="hero-copy">
       <span class="eyebrow" style="color:var(--gold-2)">House &amp; Land Packages · South East QLD</span>
       <h1 id="hero-title">Land, home and finance. <span class="tone">One group, one fixed price.</span></h1>
-      <p><span data-brand>De Everest Homes</span> pairs titled land in growing suburbs with designs built for how you live, with land, finance and design specialists in one place.</p>
+      <p>Titled land in growing South East QLD suburbs, a <span data-brand>De Everest Homes</span> design that suits your block, and a loan that fits, all arranged by one team.</p>
       <div class="hero-meta">
         <span><svg><use href="#i-check"/></svg>Fixed-price packages</span>
         <span><svg><use href="#i-check"/></svg>Free fixed site costs</span>
@@ -706,7 +717,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
         <button class="btn btn-gold" type="submit" id="search-btn">Search packages</button>
       </div>
       <div class="search-foot">
-        <span>Popular: <a href="#packages" data-quick="first">First home under $750k</a> · <a href="#packages" data-quick="titled">Titled land now</a> · <a href="#packages" data-quick="single">Single storey</a></span>
+        <span>Popular: <a href="#packages" data-quick="first">First home under $800k</a> · <a href="#packages" data-quick="titled">Titled land now</a> · <a href="#packages" data-quick="single">Single storey</a></span>
         <button type="button" data-open-quiz>Not sure? Try the 60-second home finder</button>
       </div>
     </form>
@@ -727,7 +738,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
       <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Packages available now</span></div>
       <div class="stat"><b data-count="18">0</b><span>Partner estates across SE QLD</span></div>
       <div class="stat"><b data-count="4.9" data-decimals="1" data-suffix="★">0</b><span>Average customer rating</span></div>
-      <div class="stat"><b data-count="4">0</b><span>Display villages open 7 days</span></div>
+      <div class="stat"><b data-count="4">0</b><span>Display villages across SE QLD</span></div>
     </div>
     <p class="mock-note">Mockup figures: replace with verified numbers before launch.</p>
   </div>
@@ -849,7 +860,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
           <a class="link-arrow" href="#packages" id="design-pkgs">See packages with this design</a>
         </div>
         <div class="design-actions">
-          <a class="btn btn-ink" href="#consult" id="design-enquire">Enquire about this design</a>
+          <a class="btn btn-ink" href="#consult" id="design-enquire">Enquire now</a>
           <button class="btn btn-ghost" type="button" id="design-compare">Add to compare</button>
           <button class="btn btn-ghost" type="button" id="design-brochure"><svg><use href="#i-download"/></svg>Brochure</button>
         </div>
@@ -878,7 +889,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
     <div class="section-head">
       <div>
         <span class="eyebrow">Display homes</span>
-        <h2 id="display-title">See it in person, <span class="tone">open 7 days</span></h2>
+        <h2 id="display-title">See it in person, <span class="tone">close to home</span></h2>
       </div>
       <div class="toolbar" style="margin:0">
         <div class="field"><label for="d-region" class="sr-only">Filter display villages by region</label>
@@ -1194,6 +1205,7 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   <div class="tray-thumbs" id="tray-thumbs"></div>
   <span id="compare-text">0 selected</span>
   <button class="btn btn-gold btn-sm" id="compare-open">Compare</button>
+  <button class="tray-x" id="tray-clear" aria-label="Clear compare list">&times;</button>
 </div>
 <dialog id="compare-dlg" aria-labelledby="cmp-title">
   <div class="dlg-head"><h2 id="cmp-title">Your shortlist</h2><button class="dlg-close" aria-label="Close" data-close>×</button></div>
@@ -1734,7 +1746,9 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
       row('Land status', r => r.status) + row('Best for', r => r.best) + '</tbody>';
     cdlg.showModal();
   });
-  $('#compare-clear').addEventListener('click', () => { compare.clear(); updateTray(); $$('[data-compare]').forEach(c => c.checked = false); cdlg.close(); });
+  const clearCompare = () => { compare.clear(); updateTray(); $$('[data-compare]').forEach(c => c.checked = false); if (cdlg.open) cdlg.close(); };
+  $('#compare-clear').addEventListener('click', clearCompare);
+  $('#tray-clear').addEventListener('click', clearCompare);
   $('#compare-print').addEventListener('click', () => window.print());
   cdlg.addEventListener('click', e => {
     if (e.target.closest('a[data-close]')) setInterest('Shortlist: ' + [...compare.values()].map(i => i.name).join(', '));
@@ -1763,7 +1777,8 @@ td .media{width:100%;aspect-ratio:16/10;border-radius:var(--radius-sm);margin-bo
   $('#sizes').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { sIdx = +b.dataset.s; renderDesign(); } });
   $('#design-compare').addEventListener('click', () => {
     const s = design.sizes[sIdx], [fn, src] = design.facades[fIdx];
-    if (addCompare({ key: 'd' + s.n, type: 'Home design', name: `The Aurora ${s.n} (${fn})`, img: src, price: s.price, where: 'Display: Ripley', land: `Suits ${s.width} × ${s.depth}`, home: `${s.house} m²`, rooms: `${s.beds} / ${s.baths} / ${s.cars}`, storeys: 2, status: 'Add land from any estate', best: 'Upsizing family' })) toast('Added to compare');
+    [...compare.keys()].filter(k => k.startsWith('d' + s.n)).forEach(k => compare.delete(k));
+    if (addCompare({ key: 'd' + s.n + fn, type: 'Home design', name: `The Aurora ${s.n} (${fn})`, img: src, price: s.price, where: 'Display: Ripley', land: `Suits ${s.width} × ${s.depth}`, home: `${s.house} m²`, rooms: `${s.beds} / ${s.baths} / ${s.cars}`, storeys: 2, status: 'Add land from any estate', best: 'Upsizing family' })) toast('Added to compare');
   });
   $('#design-brochure').addEventListener('click', () => toast('Mockup: the brochure PDF would download here'));
   $('#design-enquire').addEventListener('click', () => { const s = design.sizes[sIdx]; setInterest(`Enquiring about The Aurora ${s.n}, ${design.facades[fIdx][0]} facade`); });
